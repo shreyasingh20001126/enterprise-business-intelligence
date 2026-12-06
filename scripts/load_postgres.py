@@ -75,7 +75,6 @@ def load_tables(engine: Engine) -> dict[str, int]:
                 if_exists="replace",
                 index=False,
                 chunksize=5_000,
-                method="multi",
             )
             row_counts[table_name] = len(dataframe)
 
