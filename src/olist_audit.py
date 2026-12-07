@@ -10,7 +10,7 @@ PRIMARY_KEYS = {
     "items": ["order_id", "order_item_id"],
     "payments": ["order_id", "payment_sequential"],
     "products": ["product_id"],
-    "reviews": ["review_id"],
+    "reviews": ["order_id", "review_id"],
 }
 
 FOREIGN_KEYS = [
