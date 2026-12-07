@@ -27,6 +27,8 @@ The packaged workbook is `Olist_Ecommerce_Business_Performance_Dashboard.twbx` i
 
 Open `Olist_Ecommerce_Business_Performance_Dashboard.twbx` with Tableau Desktop.
 
+![Olist e-commerce business performance dashboard](images/tableau-dashboard-preview.jpg)
+
 The workbook was created using generated CSV outputs in `reports/generated/`. These generated files are excluded from Git, while the packaged workbook is committed to the repository. Tableau Public workbooks and their data may be publicly accessible: do not publish the workbook or underlying data unless you are comfortable with that exposure.
 
 ## Business questions
