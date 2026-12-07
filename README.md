@@ -1,25 +1,26 @@
 # Enterprise Business Intelligence & Predictive Analytics
 
-An end-to-end portfolio project exploring how an e-commerce business can turn transactional data into actionable commercial decisions using Python, PostgreSQL, SQL analytics, customer segmentation and baseline forecasting.
+An end-to-end portfolio project exploring how an e-commerce business can turn transactional data into actionable commercial decisions using Python, PostgreSQL, SQL analytics, customer segmentation, baseline forecasting and Tableau.
 
-## Current implementation status
+## Project status
 
-Implemented:
-- Olist data ingestion and profiling.
-- Data-quality and key/relationship audits, including investigation of repeated review IDs.
+Implemented and locally verified:
+- Olist data ingestion, profiling and data-quality audits.
 - Grain-safe Python transformations and an order-level analytics mart.
-- Six processed tables loaded into PostgreSQL.
-- Eight SQL analyses: order KPIs, monthly trends, category performance, repeat purchasing, delivery and satisfaction, regional performance, RFM segmentation and cohort retention.
-- A repeatable SQL runner and Python tests.
-- Baseline monthly forecasting, customer RFM segmentation, Power BI-ready export generation and dashboard specification.
+- Six processed analytical tables loaded into PostgreSQL.
+- Eight SQL analyses covering order KPIs, monthly trends, category performance, repeat purchasing, delivery and satisfaction, regional performance, RFM segmentation and cohort retention.
+- Repeatable SQL execution and Python tests (8 tests passed in the recorded local run).
+- Baseline monthly forecasting and customer RFM segmentation.
+- Tableau workbook with four views: monthly merchandise revenue, monthly order volume, monthly unique customers and customer segment distribution.
 
-Still in progress:
-- Run and validate the latest forecasting/BI asset pipeline locally.
-- Review and interpret model metrics and business findings.
-- Build the interactive Power BI report in a supported Windows/Power BI environment.
-- Finalise screenshots, executive recommendations and interview walkthrough.
+The Tableau dashboard was saved locally as a packaged workbook:
+`Olist_Ecommerce_Business_Performance_Dashboard.twbx`.
 
-Do not interpret implementation files as validated outputs until the scripts and tests have been run on the local dataset. Raw data and generated reports are excluded from Git.
+## Tableau dashboard
+
+Open the packaged workbook in Tableau Desktop. It contains a four-view business performance dashboard.
+
+The workbook uses locally generated CSV data from `reports/generated/`. The packaged workbook is stored in the repository root. Do not publish the workbook or its underlying data to a public Tableau profile unless you are comfortable making the included dataset publicly accessible.
 
 ## Business questions
 
@@ -38,23 +39,24 @@ Do not interpret implementation files as validated outputs until the scripts and
 4. Load processed tables into PostgreSQL.
 5. Run SQL KPI, category, customer, delivery, regional and cohort analyses.
 6. Generate RFM segments and compare simple time-aware forecasting baselines.
-7. Export curated CSVs and charts for Power BI.
-8. Present business findings, assumptions and limitations.
+7. Export curated CSVs and charts for BI reporting.
+8. Build and present an interactive Tableau dashboard with business findings, assumptions and limitations.
 
 ## Stack
 
-Python, pandas, NumPy, scikit-learn, PostgreSQL, SQL, matplotlib, pytest, Power BI (DAX) and Git.
+Python, pandas, NumPy, scikit-learn, PostgreSQL, SQL, matplotlib, pytest, Tableau Desktop and Git.
 
 ## Repository layout
 
 - `data/`: local raw and processed data; excluded from Git.
 - `docs/`: data dictionary, quality findings and analytical methodology.
-- `dashboards/`: Power BI dashboard specification and suggested DAX measures.
+- `dashboards/`: dashboard specifications and supporting notes.
 - `scripts/`: data profiling, transformation, PostgreSQL loading, SQL execution and BI asset generation.
 - `sql/`: PostgreSQL analytical queries.
 - `src/`: reusable data and analytics modules.
 - `tests/`: automated checks.
 - `reports/generated/`: local CSV exports, charts and summary outputs; excluded from Git.
+- `Olist_Ecommerce_Business_Performance_Dashboard.twbx`: packaged Tableau workbook.
 
 ## Getting started
 
@@ -78,10 +80,6 @@ PYTHONPATH=. python scripts/build_bi_assets.py
 ```
 
 The PostgreSQL loader defaults to a local database named `olist_analytics`. Set `DATABASE_URL` to override the connection. Never commit credentials or a populated `.env` file.
-
-## Power BI
-
-See [Power BI dashboard specification](dashboards/power_bi_dashboard_spec.md) for report pages, local CSV imports and DAX measures. The asset-generation script writes files to `reports/generated/`. Power BI Desktop is Windows-only; macOS users need a supported Windows environment or another Power BI authoring route.
 
 ## Data and responsible analysis
 
