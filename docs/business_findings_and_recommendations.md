@@ -79,18 +79,68 @@ The last-value baseline had the lowest MAE on this particular holdout and was se
 
 The dataset contains only 24 monthly observations, its final months are incomplete, and the holdout contains only four months. The reported MAPE is a holdout result for this extract, not a guarantee of future accuracy.
 
-## 4. Operational and product analysis
+## 4. Regional performance
 
-The repository includes SQL analyses for product-category performance, regional performance, delivery and satisfaction, repeat purchasing and cohort retention. These queries were executed successfully in the recorded local run.
+The SQL regional analysis groups orders by customer state. São Paulo (SP) is the largest market in the output, with 41,746 orders, 40,302 unique customers and approximately R$5.20 million in merchandise revenue. Rio de Janeiro (RJ) follows with 12,852 orders and approximately R$1.82 million in merchandise revenue. Minas Gerais (MG) records 11,635 orders and approximately R$1.59 million in merchandise revenue.
 
-The numeric outputs for category rankings, regional rankings, repeat-purchase rates, delivery delays and cohort retention are not reproduced in this report because the current checked-in evidence does not include those result tables. No category or region is therefore named as a top or bottom performer here.
+| State | Orders | Unique customers | Merchandise revenue (BRL) | Average review score |
+|---|---:|---:|---:|---:|
+| SP | 41,746 | 40,302 | 5,202,955.05 | 4.17 |
+| RJ | 12,852 | 12,384 | 1,824,092.67 | 3.88 |
+| MG | 11,635 | 11,259 | 1,585,308.03 | 4.14 |
+| RS | 5,466 | 5,277 | 750,304.02 | 4.13 |
+| PR | 5,045 | 4,882 | 683,083.76 | 4.18 |
 
-### Recommended next analysis
+### Business interpretation and recommendations
 
-- Identify categories and regions with high merchandise revenue, order volume and freight value, then compare average order value and delivery performance.
-- Examine delivery delay and review-score patterns together, while avoiding causal claims.
-- Quantify repeat-purchase rates and cohort retention by cohort age; account for the dataset's limited observation window.
-- Prioritise follow-up investigation where multiple indicators point to the same operational issue.
+- SP is the largest market in this extract by orders and merchandise revenue; it is a sensible starting point for understanding the current sales mix.
+- RJ has a lower average review score (3.88) than SP (4.17). Investigate delivery, product category and seller mix before attributing the difference to a particular cause.
+- Compare freight value and delivery performance by state before making regional fulfilment or pricing decisions.
+- Smaller-state averages should be interpreted alongside their much smaller order counts.
+
+## 5. Delivery and customer satisfaction
+
+For delivered orders, the SQL output reports 96,478 orders, 96,470 with an observed delivery timestamp, an average delivery duration of 12.56 days, an average delivery delay of -11.18 days and an average review score of 4.16. A negative delay means the delivered timestamp was earlier than the estimated delivery timestamp on average.
+
+The output also reports lower average review scores for some non-delivered statuses, including unavailable (1.53), processing (1.27) and invoiced (1.64). These status groups are much smaller than the delivered group and should not be compared as if they were equivalent completed-order populations.
+
+### Recommendations
+
+- Track delivery duration and delivery delay separately; one measures elapsed time while the other compares actual delivery with the estimate.
+- Investigate unavailable and cancelled orders as distinct operational journeys, rather than mixing them into delivered-order performance.
+- For regional service improvement, examine state-level delivery and review distributions before choosing an intervention.
+
+## 6. SQL customer RFM and cohort retention
+
+The SQL RFM query segments 96,096 customers using all available order history in `order_level_analytics`. Unlike the Python RFM pipeline, the SQL query does not filter to delivered orders. Both approaches use relative quintile ranks, but their populations and implementation details differ, so their segment counts and averages are not directly comparable.
+
+| SQL RFM segment | Customers | Average recency (days) | Average orders | Average merchandise value (BRL) |
+|---|---:|---:|---:|---:|
+| Regular / needs nurturing | 35,255 | 280.0 | 1.03 | 104.99 |
+| At-risk previously active | 22,420 | 444.4 | 1.05 | 214.25 |
+| High-value active | 15,594 | 140.6 | 1.08 | 274.46 |
+| Recent new / developing | 14,880 | 138.9 | 1.00 | 39.61 |
+| Hibernating one-time | 7,947 | 451.9 | 1.00 | 27.38 |
+
+The SQL cohort query produced 225 observed cohort-month/age combinations. It defines each customer's cohort as their first observed purchase month and counts customers with at least one order in each later month. For example, the October 2016 cohort had 321 customers; the output shows one active customer (0.31%) at cohort age six months and two active customers (0.62%) at cohort ages 19 and 20 months.
+
+These are sparse observed activity points, not a complete retention matrix. Cohorts near the end of the dataset have less follow-up time, and months with no activity are not emitted as rows by the current query. Interpret the figures as descriptive repeat-activity evidence for the historical extract, not a forecast or a causal measure of customer loyalty.
+
+### Recommendations
+
+- Build a complete cohort-age grid including zero-activity months before using the results for a retention heatmap or executive KPI.
+- Compare like-for-like cohort ages and exclude immature cohorts from long-term comparisons.
+- Keep SQL and Python RFM definitions explicit in the dashboard and documentation; select one canonical definition if the segments are to be used operationally.
+- Validate segment stability and future repeat-purchase behaviour before targeting customers based on these labels.
+
+## 7. Product-category analysis and further investigation
+
+The repository includes an item-grain SQL query for category performance, calculating units sold, orders containing each category, merchandise revenue, freight value and average item price. The supplied output excerpt does not include its result rows, so this report does not name the leading or lagging product categories. The repeat-purchase SQL query is also present; its aggregate output is not included in the supplied excerpt.
+
+Recommended next analysis:
+- Use the category query output to identify categories with high merchandise revenue and freight burden, then investigate item mix and average price.
+- Record the repeat-customer rate and one-time/repeat customer counts from query 04 before making retention claims.
+- Investigate state and category patterns jointly, but avoid causal conclusions from descriptive aggregates alone.
 
 ## 5. Data and modelling limitations
 
