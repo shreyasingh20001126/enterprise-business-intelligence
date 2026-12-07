@@ -105,6 +105,10 @@ The PostgreSQL loader defaults to a local database named `olist_analytics`. Set 
 
 The source is the public Brazilian E-Commerce Public Dataset by Olist. Review the dataset licence and terms before redistribution. Do not commit raw customer data or identifiable narratives.
 
+## Business findings and recommendations
+
+See [the business findings and recommendations report](docs/business_findings_and_recommendations.md) for the measured KPI results, customer RFM findings, forecasting comparison, proposed business experiments and analytical limitations.
+
 ## Interview preparation
 
 Be ready to explain the data grain, join fan-out prevention, KPI definitions, SQL design, RFM assumptions, time-based forecast validation and the decisions behind the Tableau dashboard.
