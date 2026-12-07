@@ -145,7 +145,7 @@ Recommended next analysis:
 - Record the repeat-customer rate and one-time/repeat customer counts from query 04 before making retention claims.
 - Investigate state and category patterns jointly, but avoid causal conclusions from descriptive aggregates alone.
 
-## 7. Data and modelling limitations
+## 8. Data and modelling limitations
 
 - The source is a historical Brazilian e-commerce dataset, not a live business feed.
 - Monetary values are in BRL.
