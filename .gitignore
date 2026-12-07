@@ -18,3 +18,10 @@ reports/generated/*
 # OS / editor
 .DS_Store
 .vscode/
+
+# Tableau temporary files
+*.twbr
+.~*.twbr
+
+# Generated SQL output
+reports/sql_analytics_output.txt
