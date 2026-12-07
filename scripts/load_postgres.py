@@ -29,6 +29,27 @@ TABLE_FILES = {
     "order_level_analytics": "order_level_analytics.csv",
 }
 
+# CSV ingestion initially creates text columns. Cast known date/time fields
+# explicitly so downstream PostgreSQL date functions work after every reload.
+TIMESTAMP_COLUMNS = {
+    "orders_clean": [
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_delivered_carrier_date",
+        "order_delivered_customer_date",
+        "order_estimated_delivery_date",
+    ],
+    "order_items_enriched": ["shipping_limit_date"],
+    "order_reviews_clean": ["review_creation_date", "review_answer_timestamp"],
+    "order_level_analytics": [
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_delivered_carrier_date",
+        "order_delivered_customer_date",
+        "order_estimated_delivery_date",
+    ],
+}
+
 
 def build_engine() -> Engine:
     """Create a SQLAlchemy engine without hard-coding local credentials."""
@@ -77,6 +98,16 @@ def load_tables(engine: Engine) -> dict[str, int]:
                 chunksize=5_000,
             )
             row_counts[table_name] = len(dataframe)
+
+            # Restore timestamp types after pandas creates/replaces the table.
+            for column_name in TIMESTAMP_COLUMNS.get(table_name, []):
+                connection.execute(
+                    text(
+                        f'ALTER TABLE public."{table_name}" '
+                        f'ALTER COLUMN "{column_name}" TYPE TIMESTAMP '
+                        f'USING NULLIF("{column_name}"::text, \'\')::TIMESTAMP'
+                    )
+                )
 
         # Confirm the tables exist and PostgreSQL can read their row counts.
         for table_name, expected_rows in row_counts.items():
