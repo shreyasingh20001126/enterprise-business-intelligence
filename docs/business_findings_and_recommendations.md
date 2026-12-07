@@ -124,7 +124,7 @@ The SQL RFM query segments 96,096 customers using all available order history in
 
 The SQL cohort query produced 225 observed cohort-month/age combinations. It defines each customer's cohort as their first observed purchase month and counts customers with at least one order in each later month. For example, the October 2016 cohort had 321 customers; the output shows one active customer (0.31%) at cohort age six months and two active customers (0.62%) at cohort ages 19 and 20 months.
 
-These are sparse observed activity points, not a complete retention matrix. Cohorts near the end of the dataset have less follow-up time, and months with no activity are not emitted as rows by the current query. Interpret the figures as descriptive repeat-activity evidence for the historical extract, not a forecast or a causal measure of customer loyalty.
+The figures above are from the earlier SQL run, before the cohort query was improved. The current version of query 08 now generates a complete cohort-age grid and includes months with zero active customers. Rerun the SQL script to refresh the cohort output before using it in a final dashboard or presentation. Cohorts near the end of the dataset still have less follow-up time. Interpret retention as descriptive repeat activity in this historical extract, not a forecast or a causal measure of customer loyalty.
 
 ### Recommendations
 
