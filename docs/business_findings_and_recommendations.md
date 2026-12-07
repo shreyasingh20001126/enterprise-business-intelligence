@@ -122,16 +122,19 @@ The SQL RFM query segments 96,096 customers using all available order history in
 | Recent new / developing | 14,880 | 138.9 | 1.00 | 39.61 |
 | Hibernating one-time | 7,947 | 451.9 | 1.00 | 27.38 |
 
-The SQL cohort query produced 225 observed cohort-month/age combinations. It defines each customer's cohort as their first observed purchase month and counts customers with at least one order in each later month. For example, the October 2016 cohort had 321 customers; the output shows one active customer (0.31%) at cohort age six months and two active customers (0.62%) at cohort ages 19 and 20 months.
+The updated SQL cohort query returned 327 cohort-month/age rows. It defines each customer's cohort as their first observed purchase month and counts distinct customers with at least one order in each later calendar month. The query now generates a complete age grid for each cohort through its last observable month, including months with zero active customers.
 
-The figures above are from the earlier SQL run, before the cohort query was improved. The current version of query 08 now generates a complete cohort-age grid and includes months with zero active customers. Rerun the SQL script to refresh the cohort output before using it in a final dashboard or presentation. Cohorts near the end of the dataset still have less follow-up time. Interpret retention as descriptive repeat activity in this historical extract, not a forecast or a causal measure of customer loyalty.
+The results show very low observed repeat activity. For example, the August 2017 cohort contained 4,184 customers; 29 were active again one month later (0.69%), 14 at age two months (0.33%), and 11 at age three months (0.26%). The October 2016 cohort contained 321 customers; one customer was active at age six months (0.31%), and two were active at each of ages 19 and 20 months (0.62%). These examples are descriptive, and cohorts differ in the amount of follow-up time available. The September 2016 cohort is especially small (four customers), while cohorts near the end of the dataset are immature.
+
+The complete grid makes zero-activity months visible rather than omitting them. Interpret these rates as observed repeat purchasing in this historical extract, not as a forecast or a causal measure of customer loyalty. The very low rates also warrant checking the customer identifier and cohort definitions before using the metric for operational decisions.
 
 ### Recommendations
 
-- Build a complete cohort-age grid including zero-activity months before using the results for a retention heatmap or executive KPI.
+- Use the complete cohort-age grid for a retention heatmap, displaying cohort size and follow-up age alongside percentages.
 - Compare like-for-like cohort ages and exclude immature cohorts from long-term comparisons.
+- Validate the customer identifier, cohort assignment and repeat-order definition against the source tables before setting a retention target.
 - Keep SQL and Python RFM definitions explicit in the dashboard and documentation; select one canonical definition if the segments are to be used operationally.
-- Validate segment stability and future repeat-purchase behaviour before targeting customers based on these labels.
+- Test retention interventions with a holdout group rather than assuming the descriptive cohort pattern identifies a cause.
 
 ## 7. Product-category analysis and further investigation
 
@@ -142,7 +145,7 @@ Recommended next analysis:
 - Record the repeat-customer rate and one-time/repeat customer counts from query 04 before making retention claims.
 - Investigate state and category patterns jointly, but avoid causal conclusions from descriptive aggregates alone.
 
-## 5. Data and modelling limitations
+## 7. Data and modelling limitations
 
 - The source is a historical Brazilian e-commerce dataset, not a live business feed.
 - Monetary values are in BRL.
