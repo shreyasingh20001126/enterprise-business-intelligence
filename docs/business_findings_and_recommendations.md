@@ -138,15 +138,15 @@ The complete grid makes zero-activity months visible rather than omitting them. 
 
 ## 7. Product-category performance and repeat purchasing
 
-The delivered-order category analysis covers 74 product categories. The leading categories by merchandise revenue in the SQL output are:
+The delivered-order category analysis covers 74 product categories. The leading categories by merchandise revenue in the Tableau export (and the aligned delivered-only SQL analysis) are:
 
 | Category (source label) | Units sold | Orders containing category | Merchandise revenue (BRL) |
 |---|---:|---:|---:|
-| beleza_saude | 9,670 | 8,836 | 1,258,681.34 |
-| relogios_presentes | 5,991 | 5,624 | 1,205,005.68 |
-| cama_mesa_banho | 11,115 | 9,417 | 1,036,988.68 |
-| esporte_lazer | 8,641 | 7,720 | 988,048.97 |
-| informatica_acessorios | 7,827 | 6,689 | 911,954.32 |
+| beleza_saude | 9,465 | 8,647 | 1,233,131.72 |
+| relogios_presentes | 5,859 | 5,495 | 1,166,176.98 |
+| cama_mesa_banho | 10,953 | 9,272 | 1,023,434.76 |
+| esporte_lazer | 8,431 | 7,530 | 954,852.55 |
+| informatica_acessorios | 7,644 | 6,530 | 888,724.61 |
 
 These are item-level merchandise sales aggregates, not category profit or margin. Categories differ in units, average item price, fulfilment and freight; revenue alone should not determine assortment decisions.
 
