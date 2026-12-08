@@ -136,13 +136,26 @@ The complete grid makes zero-activity months visible rather than omitting them. 
 - Keep SQL and Python RFM definitions explicit in the dashboard and documentation; select one canonical definition if the segments are to be used operationally.
 - Test retention interventions with a holdout group rather than assuming the descriptive cohort pattern identifies a cause.
 
-## 7. Product-category analysis and further investigation
+## 7. Product-category performance and repeat purchasing
 
-The repository includes an item-grain SQL query for category performance, calculating units sold, orders containing each category, merchandise revenue, freight value and average item price. The supplied output excerpt does not include its result rows, so this report does not name the leading or lagging product categories. The repeat-purchase SQL query is also present; its aggregate output is not included in the supplied excerpt.
+The delivered-order category analysis covers 74 product categories. The leading categories by merchandise revenue in the SQL output are:
 
-Recommended next analysis:
-- Use the category query output to identify categories with high merchandise revenue and freight burden, then investigate item mix and average price.
-- Record the repeat-customer rate and one-time/repeat customer counts from query 04 before making retention claims.
+| Category (source label) | Units sold | Orders containing category | Merchandise revenue (BRL) |
+|---|---:|---:|---:|
+| beleza_saude | 9,670 | 8,836 | 1,258,681.34 |
+| relogios_presentes | 5,991 | 5,624 | 1,205,005.68 |
+| cama_mesa_banho | 11,115 | 9,417 | 1,036,988.68 |
+| esporte_lazer | 8,641 | 7,720 | 988,048.97 |
+| informatica_acessorios | 7,827 | 6,689 | 911,954.32 |
+
+These are item-level merchandise sales aggregates, not category profit or margin. Categories differ in units, average item price, fulfilment and freight; revenue alone should not determine assortment decisions.
+
+The repeat-purchase query reports 96,096 customers, of whom 93,099 are one-time customers and 2,997 are repeat customers. The repeat-customer rate is 3.12%, and average orders per customer is 1.035. Average lifetime merchandise revenue is R$141.44 per customer in this SQL population. This SQL calculation uses the order-level analysis population and should be interpreted alongside the cohort and RFM definitions rather than treated as a live retention metric.
+
+### Recommendations
+
+- Prioritise category review using revenue, units sold, average item price and freight together; investigate cost and margin data before changing assortment.
+- Validate the low observed repeat-customer rate against the customer identifier, source coverage and order definition before using it as a target.
 - Investigate state and category patterns jointly, but avoid causal conclusions from descriptive aggregates alone.
 
 ## 8. Data and modelling limitations
