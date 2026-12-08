@@ -26,21 +26,17 @@ Implemented and locally verified:
 - Eight SQL analyses covering order KPIs, monthly trends, category performance, repeat purchasing, delivery and satisfaction, regional performance, RFM segmentation and cohort retention.
 - Repeatable SQL execution and Python tests (**8 tests passed** in the recorded local run).
 - Baseline monthly forecasting and customer RFM segmentation.
-- Tableau packaged workbook with four dashboard views:
-  1. Monthly merchandise revenue trend.
-  2. Monthly order volume trend.
-  3. Monthly unique customer trend.
-  4. Customer segment distribution.
-
-The committed workbook is `Olist_Ecommerce_Business_Performance_Dashboard.twbx` in the repository root. Additional Tableau-ready datasets are generated locally for executive KPIs, regional performance, category performance and cohort retention; they are not yet represented as additional native worksheets in the committed workbook. A later locally packaged Tableau version includes the full 27-state regional export, but that newer binary is not yet committed here.
+- Packaged Tableau executive dashboard with regional performance, category performance, customer cohort retention and executive KPI data included in the workbook package.
 
 ## Tableau dashboard
 
-Open `Olist_Ecommerce_Business_Performance_Dashboard.twbx` with Tableau Desktop.
+Open **[Olist_Executive_Dashboard_Portfolio_Final.twbx](Olist_Executive_Dashboard_Portfolio_Final.twbx)** with Tableau Desktop.
+
+The packaged workbook contains the **Business Performance Dashboard** and embedded Tableau data extracts/CSV sources, including the full **27-state regional performance export**. The earlier workbook, `Olist_Ecommerce_Business_Performance_Dashboard.twbx`, is retained as an earlier version.
 
 ![Olist e-commerce business performance dashboard](images/tableau-dashboard-preview.jpg)
 
-The workbook was created using generated CSV outputs in `reports/generated/`. These generated files are excluded from Git, while the baseline packaged workbook is committed to the repository. To refresh the supporting datasets after updating PostgreSQL, run `PYTHONPATH=. python scripts/build_bi_assets.py`, `PYTHONPATH=. python scripts/export_customer_cohorts.py` and `PYTHONPATH=. python scripts/export_tableau_assets.py`. The Tableau-ready exports include `executive_kpi_summary.csv`, `regional_performance_tableau.csv`, `category_performance_tableau.csv` and `customer_cohort_retention.csv`. Tableau Public workbooks and their data may be publicly accessible: do not publish the workbook or underlying data unless you are comfortable with that exposure.
+To refresh the supporting datasets after updating PostgreSQL, run `PYTHONPATH=. python scripts/build_bi_assets.py`, `PYTHONPATH=. python scripts/export_customer_cohorts.py` and `PYTHONPATH=. python scripts/export_tableau_assets.py`. Tableau Public workbooks and their data may be publicly accessible: do not publish the workbook or underlying data unless you are comfortable with that exposure.
 
 ## Business questions
 
@@ -76,7 +72,8 @@ Python, pandas, NumPy, scikit-learn, PostgreSQL, SQL, matplotlib, pytest, Tablea
 - `src/`: reusable data and analytics modules.
 - `tests/`: automated tests.
 - `reports/generated/`: local CSV exports, charts and summary outputs; excluded from Git.
-- `Olist_Ecommerce_Business_Performance_Dashboard.twbx`: committed packaged Tableau workbook.
+- `Olist_Executive_Dashboard_Portfolio_Final.twbx`: final packaged Tableau executive dashboard.
+- `Olist_Ecommerce_Business_Performance_Dashboard.twbx`: earlier Tableau workbook version.
 
 ## Getting started
 
