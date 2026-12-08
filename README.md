@@ -21,7 +21,7 @@ Implemented and locally verified:
   3. Monthly unique customer trend.
   4. Customer segment distribution.
 
-The packaged workbook is `Olist_Ecommerce_Business_Performance_Dashboard.twbx` in the repository root.
+The packaged workbook is `Olist_Ecommerce_Business_Performance_Dashboard.twbx` in the repository root. The current workbook contains the four views listed above. Additional Tableau-ready datasets are generated locally for executive KPIs, regional performance, category performance and cohort retention; they are not yet represented as additional native worksheets in the committed workbook.
 
 ## Tableau dashboard
 
@@ -29,7 +29,7 @@ Open `Olist_Ecommerce_Business_Performance_Dashboard.twbx` with Tableau Desktop.
 
 ![Olist e-commerce business performance dashboard](images/tableau-dashboard-preview.jpg)
 
-The workbook was created using generated CSV outputs in `reports/generated/`. These generated files are excluded from Git, while the packaged workbook is committed to the repository. Tableau Public workbooks and their data may be publicly accessible: do not publish the workbook or underlying data unless you are comfortable with that exposure.
+The workbook was created using generated CSV outputs in `reports/generated/`. These generated files are excluded from Git, while the packaged workbook is committed to the repository. To refresh the supporting datasets after updating PostgreSQL, run `PYTHONPATH=. python scripts/build_bi_assets.py`, `PYTHONPATH=. python scripts/export_customer_cohorts.py` and `PYTHONPATH=. python scripts/export_tableau_assets.py`. The Tableau-ready exports include `executive_kpi_summary.csv`, `regional_performance_tableau.csv`, `category_performance_tableau.csv` and `customer_cohort_retention.csv`. Tableau Public workbooks and their data may be publicly accessible: do not publish the workbook or underlying data unless you are comfortable with that exposure.
 
 ## Business questions
 
