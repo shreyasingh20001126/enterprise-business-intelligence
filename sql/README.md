@@ -26,7 +26,7 @@ These analytical queries use PostgreSQL-compatible SQL and the processed CSV out
 
 ## Metric definitions
 
-- **Merchandise revenue:** sum of item `price`; excludes freight. The category performance query filters to delivered orders.
+- **Merchandise revenue:** sum of item `price`; excludes freight. The category and regional performance queries filter to delivered orders.
 - **Freight value:** sum of item `freight_value`; reported separately.
 - **Recorded payment value:** sum of payment records; not interchangeable with merchandise revenue.
 - **Repeat customer:** a `customer_unique_id` with more than one distinct order in the available dataset.
