@@ -36,7 +36,7 @@ Open **[Olist_Executive_Dashboard_Portfolio_Final.twbx](Olist_Executive_Dashboar
 
 The packaged workbook includes embedded Tableau data extracts/CSV sources, including the full **27-state regional performance export**. The earlier workbook, `Olist_Ecommerce_Business_Performance_Dashboard.twbx`, is retained as an earlier version.
 
-![My Olist e-commerce executive dashboard](images/tableau-dashboard-preview.jpg)
+![Final Olist e-commerce executive dashboard](images/tableau-dashboard-preview.jpg)
 
 ## Business questions explored
 
