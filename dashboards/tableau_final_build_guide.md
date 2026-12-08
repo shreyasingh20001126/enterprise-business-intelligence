@@ -1,6 +1,6 @@
 # Tableau final dashboard build guide
 
-This guide uses the local generated CSVs in `reports/generated/`. The packaged workbook currently contains the original four worksheets; the additional datasets below are ready to connect but are not yet native worksheets in that workbook.
+This guide documents the Tableau assets and the current packaged executive workbook. The latest local portfolio workbook contains the **Business Performance Dashboard**, a dedicated **Customer Cohort Retention** worksheet, and supporting worksheets for KPI cards, monthly trends, regional performance, category performance and customer segments. The packaged workbook includes the curated CSV sources listed below. The screenshot in `images/` is a static preview; open the `.twbx` in Tableau Desktop to inspect filters, tooltips and worksheet behaviour.
 
 ## Refresh the data
 
