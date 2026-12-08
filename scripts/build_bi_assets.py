@@ -54,8 +54,13 @@ def main() -> None:
     )
     segment_summary.to_csv(OUTPUT / "customer_segment_summary.csv", index=False)
 
+    delivered_order_ids = set(
+        orders.loc[orders["order_status"].eq("delivered"), "order_id"]
+    )
+    delivered_items = items.loc[items["order_id"].isin(delivered_order_ids)].copy()
+
     category = (
-        items.assign(product_category_name=items["product_category_name"].fillna("Unknown"))
+        delivered_items.assign(product_category_name=delivered_items["product_category_name"].fillna("Unknown"))
         .groupby("product_category_name", as_index=False)
         .agg(
             units_sold=("order_item_id", "count"),
